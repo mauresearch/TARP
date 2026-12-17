@@ -1,0 +1,9 @@
+# Feature importance and controller scalability
+
+Run python importance.py and python timing.py with Python 3.12 and requirements.txt. The input split manifest comes from R1. No model server required.
+
+Importance uses all 5,612 collection steps with questions kept together. Each feature group is removed along with its products before refitting both standardized regressions on each fold. Fold 0 in importance.csv denotes pooled held-out predictions. Positive values denote deterioration. Row IDs in predictions.csv.gz refer to the sorted load_steps output. Overlapping groups and correlated inputs make effects nonadditive. These are conditional predictive contributions under the collection policies.
+
+Timing measures the entire decide call for a single step-2 HotpotQA state, 800 estimated tokens, no cache, empty queues, Q=18 and all candidates allowed. No networking, downstream inference, training or telemetry collection is timed. The native 3-model case uses untouched schedulers.py. expanded_scheduler.py generalizes the optional model-mix bookkeeping index and vector length, which are hard-coded in the original. The generalized predictor matches the native predictions at three models on the timed state. Extra models cycle through the three measured hosting patterns, speeds, prices and coefficient blocks, with zero means for new indicator and interaction columns. This exercises feature construction and scoring only. More synthetic IDs do not represent additional trained models.
+
+Environment Python 3.12.16 x86_64, numerical libraries limited to one thread. Each configuration uses one warm-up block and 20 timed blocks of 150 decisions, randomizing case order each round. Reported medians are across block means. Timings depend on hardware and system load. The full sweeps are in results/timing.csv. Native timings here should not be equated with the predictor-only benchmark in E1.
