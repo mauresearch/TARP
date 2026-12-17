@@ -1,0 +1,9 @@
+# Deadline sensitivity, per-task outcomes and energy
+
+Run python study.py followed by python contrasts.py using Python 3.12 with requirements.txt. No model server is required. The original E2 environment uses all collection logs. The predictor uses the original 210 training questions and the simulator samples from the 90-question test pool. Results are conditional on this workload and infrastructure.
+
+195 distinct simulations cover 375 policy/load/deadline/seed combinations. We run TARP and Load-Static anew for each deadline. The decisions of Static-Router, Cascade and All-Cloud never read D. Each of those policies therefore uses one execution per load and seed with all five thresholds evaluated on its observed latencies. No deadline causes cancellation. Five seeds, Poisson arrival streams, 1,500 arrivals, first 150 arrivals excluded. TARP starts at zero deficit with beta 0.65 and V=1.
+
+Each run produces overall, GSM8K and HotpotQA records. Goodput is the fraction of all requests in that group that are correct and on time. Miss includes both correct and incorrect late requests. P95 in seconds is computed per run. Cost is USD per 1,000 requests. Tier values are simulated busy-slot joules divided by all retained requests in the group, including requests never visiting that tier. Energy excludes device, transport, idle and tool energy. The meter attributes increments of cumulative request energy at service completion and checks conservation per request.
+
+summary.csv reports averages and nominal 95% Student t half-widths over seeds. paired.csv subtracts the indicated control from TARP within each seed. TARP-12 compares outcomes at different deadlines, including the change in the definition of on-time success. It cannot isolate the benefit of retuning the policy. Intervals exclude environment-fit uncertainty and have no multiplicity adjustment. The program checks 60 mean values against the original E2 table.

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the accompanying manuscript."
+title: "Trajectory-Aware Joint Model Routing and Placement for Agentic LLM Workflows in the Edge–Fog–Cloud Continuum"
+type: software
+authors:
+  - family-names: Ramezanpour
+    given-names: Mohammadreza
+  - family-names: Khorsand
+    given-names: Reihaneh
+license: MIT
